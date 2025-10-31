@@ -87,3 +87,6 @@ def cargaArquivoJSONL(path: str) -> None:
 
 if __name__ == "__main__":
     cargaArquivoCSV("/nfs/homes/digomes-/semana-1/rush-2/accounts.csv")
+    cargaArquivoJSONL("/nfs/homes/digomes-/semana-1/rush-2/accounts.jsonl")
+
+
