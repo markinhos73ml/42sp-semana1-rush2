@@ -13,21 +13,23 @@ def test_caminhoEDiretorio() -> None:
 
 
 def test_validaExtensaoCSV() -> None:
-    assert loader.validar_extensao("/bin/arquivo.csv") == True
+    assert loader.validar_extensao("/bin/arquivo.csv")
 
 
 def test_validaExtensaoJSONL() -> None:
-    assert loader.validar_extensao("/bin/arquivo.jsonl") == True
+    assert loader.validar_extensao("/bin/arquivo.jsonl")
 
 
 def test_validaExtensaoNAOjsonl() -> None:
-    assert loader.validar_extensao("/bin/arquivo.txt") == False
+    assert not loader.validar_extensao("/bin/arquivo.txt")
 
 
 def test_validaExtensaoNAOcsv() -> None:
-    assert loader.validar_extensao("/bin/arquivo.txt") == False
+    assert not loader.validar_extensao("/bin/arquivo.txt")
 
 
 def test_cargaArquivoVazio() -> None:
     with pytest.raises(ValueError, match="Erro: Arquivo vazio"):
-        loader.validaArquivoVazio("/nfs/homes/digomes-/semana-1/rush-2/arquivovazio.jsonl")
+        loader.validaArquivoVazio(
+            "/nfs/homes/digomes-/semana-1/rush-2/arquivovazio.jsonl"
+        )
