@@ -1,9 +1,13 @@
-import sys
 import os
+
+import sqlite3
+import csv
+import json
+
 
 def validaCaminhoArquivo(path: str) -> None:
     try:
-        open(path,'r')
+        open(path, "r")
 
         # for line in file:
         #     print(line, end='')
@@ -17,7 +21,7 @@ def validaCaminhoArquivo(path: str) -> None:
 
 def validaCaminhoApenasDiretorio(path: str) -> None:
     try:
-        open(path,'r')
+        open(path, "r")
     except IsADirectoryError:
         raise ValueError("Erro: O argumento enviado é um diretório")
     except Exception as e:
@@ -25,11 +29,61 @@ def validaCaminhoApenasDiretorio(path: str) -> None:
         # print(f"{type(e).__name__}")
 
 
-def validar_extensao(path) -> bool:
-    extensoes_validas = ['.csv', '.jsonl']
+def validar_extensao(path: str) -> bool:
+    extensoes_validas = [".csv", ".jsonl"]
     return path.lower().endswith(tuple(extensoes_validas))
 
 
 def cargaArquivo(path: str) -> None:
     if os.path.getsize(path) == 0:
         raise ValueError("Erro: Arquivo vazio")
+
+
+def cargaArquivoCSV(path: str) -> None:
+    conn = sqlite3.connect('rush_2.db')
+    cursor = conn.cursor()
+
+    with open("accounts.csv", newline="", encoding="utf-8") as csvfile:
+        reader = csv.DictReader(csvfile)
+        for row in reader:
+            # print(
+            #     f"{row['numero'], row['titular'], float(row['saldo']), float(row['limite']), row['data_abertura']}"
+            # )
+            cursor.execute('''
+                INSERT OR IGNORE INTO accounts (numero, titular, saldo, limite, data_abertura)
+                VALUES (?, ?, ?, ?, ?)
+            ''', (
+                row['numero'],
+                row['titular'],
+                float(row['saldo']),
+                float(row['limite']),
+                row['data_abertura']
+            ))
+
+    conn.commit()
+    conn.close()
+
+def cargaArquivoJSONL(path: str) -> None:
+    conn = sqlite3.connect('rush_2.db')
+    cursor = conn.cursor()
+
+    with open('accounts.jsonl', 'r', encoding='utf-8') as jsonl_file:
+        for line in jsonl_file:
+            account = json.loads(line)
+            cursor.execute('''
+                INSERT OR IGNORE INTO accounts (numero, titular, saldo, limite, data_abertura)
+                VALUES (?, ?, ?, ?, ?)
+            ''', (
+                account['numero'],
+                account['titular'],
+                float(account['saldo']),
+                float(account['limite']),
+                account['data_abertura']
+            ))
+
+    conn.commit()
+    conn.close()
+
+
+if __name__ == "__main__":
+    cargaArquivoCSV("/nfs/homes/digomes-/semana-1/rush-2/accounts.csv")
