@@ -40,7 +40,7 @@ def validaArquivoVazio(path: str) -> None:
 
 
 def cargaArquivoCSV(path: str) -> None:
-    conn = sqlite3.connect('rush_2.db')
+    conn = sqlite3.connect("rush_2.db")
     cursor = conn.cursor()
 
     with open("accounts.csv", newline="", encoding="utf-8") as csvfile:
@@ -49,44 +49,50 @@ def cargaArquivoCSV(path: str) -> None:
             # print(
             #     f"{row['numero'], row['titular'], float(row['saldo']), float(row['limite']), row['data_abertura']}"
             # )
-            cursor.execute('''
+            cursor.execute(
+                """
                 INSERT OR IGNORE INTO accounts (numero, titular, saldo, limite, data_abertura)
                 VALUES (?, ?, ?, ?, ?)
-            ''', (
-                row['numero'],
-                row['titular'],
-                float(row['saldo']),
-                float(row['limite']),
-                row['data_abertura']
-            ))
+            """,
+                (
+                    row["numero"],
+                    row["titular"],
+                    float(row["saldo"]),
+                    float(row["limite"]),
+                    row["data_abertura"],
+                ),
+            )
 
     conn.commit()
     conn.close()
 
+
 def cargaArquivoJSONL(path: str) -> None:
-    conn = sqlite3.connect('rush_2.db')
+    conn = sqlite3.connect("rush_2.db")
     cursor = conn.cursor()
 
-    with open('accounts.jsonl', 'r', encoding='utf-8') as jsonl_file:
+    with open("accounts.jsonl", "r", encoding="utf-8") as jsonl_file:
         for line in jsonl_file:
             account = json.loads(line)
-            cursor.execute('''
+            cursor.execute(
+                """
                 INSERT OR IGNORE INTO accounts (numero, titular, saldo, limite, data_abertura)
                 VALUES (?, ?, ?, ?, ?)
-            ''', (
-                account['numero'],
-                account['titular'],
-                float(account['saldo']),
-                float(account['limite']),
-                account['data_abertura']
-            ))
+            """,
+                (
+                    account["numero"],
+                    account["titular"],
+                    float(account["saldo"]),
+                    float(account["limite"]),
+                    account["data_abertura"],
+                ),
+            )
 
     conn.commit()
     conn.close()
 
 
 if __name__ == "__main__":
-
     try:
         path = sys.argv[1]
 
@@ -101,5 +107,3 @@ if __name__ == "__main__":
             cargaArquivoJSONL(path)
     except Exception as e:
         print(f"{e}")
-
-
