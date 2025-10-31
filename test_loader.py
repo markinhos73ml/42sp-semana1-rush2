@@ -30,4 +30,4 @@ def test_validaExtensaoNAOcsv() -> None:
 
 def test_cargaArquivoVazio() -> None:
     with pytest.raises(ValueError, match="Erro: Arquivo vazio"):
-        loader.cargaArquivo("/nfs/homes/digomes-/semana-1/rush-2/arquivovazio.jsonl")
+        loader.validaArquivoVazio("/nfs/homes/digomes-/semana-1/rush-2/arquivovazio.jsonl")

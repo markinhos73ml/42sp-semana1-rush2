@@ -1,5 +1,5 @@
 import os
-
+import sys
 import sqlite3
 import csv
 import json
@@ -34,7 +34,7 @@ def validar_extensao(path: str) -> bool:
     return path.lower().endswith(tuple(extensoes_validas))
 
 
-def cargaArquivo(path: str) -> None:
+def validaArquivoVazio(path: str) -> None:
     if os.path.getsize(path) == 0:
         raise ValueError("Erro: Arquivo vazio")
 
@@ -86,7 +86,20 @@ def cargaArquivoJSONL(path: str) -> None:
 
 
 if __name__ == "__main__":
-    cargaArquivoCSV("/nfs/homes/digomes-/semana-1/rush-2/accounts.csv")
-    cargaArquivoJSONL("/nfs/homes/digomes-/semana-1/rush-2/accounts.jsonl")
+
+    try:
+        path = sys.argv[1]
+
+        validaCaminhoArquivo(path)
+        validaCaminhoApenasDiretorio(path)
+        validar_extensao(path)
+        validaArquivoVazio(path)
+
+        if path.lower().endswith(tuple([".csv"])):
+            cargaArquivoCSV(path)
+        else:
+            cargaArquivoJSONL(path)
+    except Exception as e:
+        print(f"{e}")
 
 
